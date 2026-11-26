@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natasya Afira</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Natasya Afira, data scientist at BPS–Statistics Indonesia: household welfare modelling for DTSEN, remote sensing, and AI for climate, health and food security.">
+<meta name="author" content="Natasya Afira">
+<meta property="og:title" content="Natasya Afira · Data Scientist, BPS–Statistics Indonesia">
+<meta property="og:description" content="Civil servant, data scientist and machine-learning researcher. Household welfare models, satellite imagery and AI for public policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&display=swap">
+<style>
+/* Layout: a weekly-magazine issue. Red nameplate, fly-title + serif headline + standfirst,
+   a 12-column grid with a main column and a side rail, hairline rules between stories. */
+:root {
+  color-scheme: light;
+  --paper:   #ffffff;
+  --band:    #eef0f2;
+  --ink:     #121315;
+  --ink-2:   #393c41;
+  --muted:   #686c73;
+  --rule:    #d3d6da;
+  --red:     #d0160c;
+  --on-red:  #ffffff;
+  --chart:   #006ba2;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --step--1: 0.8125rem;
+  --step-0:  1.0625rem;
+  --step-1:  1.25rem;
+  --step-2:  1.625rem;
+  --step-3:  2.25rem;
+  --step-4:  clamp(2.6rem, 5.4vw, 4.4rem);
+
+  --max: 1200px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper:   #111315;
+    --band:    #1a1d21;
+    --ink:     #f1f1ef;
+    --ink-2:   #c9ccd0;
+    --muted:   #8f949b;
+    --rule:    #2f3338;
+    --red:     #f0392d;
+    --on-red:  #ffffff;
+    --chart:   #4fa8db;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:   #111315;
+  --band:    #1a1d21;
+  --ink:     #f1f1ef;
+  --ink-2:   #c9ccd0;
+  --muted:   #8f949b;
+  --rule:    #2f3338;
+  --red:     #f0392d;
+  --on-red:  #ffffff;
+  --chart:   #4fa8db;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+img, canvas { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+
+/* ---------- small type roles ---------- */
+.fly {
+  font-family: var(--sans);
+  font-stretch: 88%;
+  font-weight: 650;
+  font-size: var(--step--1);
+  color: var(--red);
+  letter-spacing: 0.01em;
+}
+.fly span { color: var(--muted); font-weight: 500; }
+.meta {
+  font-family: var(--sans);
+  font-stretch: 92%;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.label {
+  font-family: var(--sans);
+  font-stretch: 88%;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  font-family: var(--sans); font-style: normal; font-stretch: 90%; font-weight: 700;
+  font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-2); border: 1px solid var(--rule); padding: 1px 6px; margin-left: 6px;
+  vertical-align: 2px; white-space: nowrap;
+}
+
+/* ---------- top strip & masthead ---------- */
+.strip { border-bottom: 1px solid var(--rule); }
+.strip .wrap {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-block: 8px;
+}
+.theme-btn {
+  font-family: var(--sans); font-size: var(--step--1); font-weight: 600;
+  background: none; color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: 2px;
+  padding: 4px 10px; cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--ink-2); }
+
+.masthead .wrap {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px;
+  flex-wrap: wrap;
+  padding-block: 22px 18px;
+}
+.nameplate {
+  display: inline-block;
+  background: var(--red);
+  color: var(--on-red);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  padding: 14px 18px 16px;
+}
+.nameplate small {
+  display: block;
+  font-family: var(--sans); font-stretch: 90%;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  margin-top: 8px; opacity: 0.9;
+}
+.masthead-tag {
+  font-family: var(--serif); font-style: italic;
+  font-size: var(--step-1); color: var(--ink-2);
+  max-width: 36ch;
+}
+
+.sections {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--paper);
+}
+.sections .wrap { display: flex; gap: 4px 22px; overflow-x: auto; scrollbar-width: none; }
+.sections a {
+  font-family: var(--sans); font-stretch: 90%; font-weight: 600; font-size: 0.875rem;
+  text-decoration: none; color: var(--ink-2);
+  padding-block: 11px 9px; white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+.sections a:hover, .sections a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--red); }
+
+/* ---------- section heads ---------- */
+.section { padding-block: 56px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.shead { display: grid; gap: 10px; margin-bottom: 32px; max-width: 62ch; }
+.shead .kicker {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--sans); font-stretch: 90%; font-weight: 700; font-size: 0.95rem;
+}
+.shead .kicker::before { content: ""; width: 26px; height: 5px; background: var(--red); }
+.shead h2 { font-size: var(--step-3); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; }
+.shead p { font-style: italic; color: var(--ink-2); font-size: var(--step-1); line-height: 1.4; }
+
+/* ---------- leader ---------- */
+.leader { padding-block: 44px 56px; }
+.leader-grid {
+  display: grid; gap: 40px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+}
+.leader h1 {
+  font-size: var(--step-4); font-weight: 600; line-height: 1.02; letter-spacing: -0.02em;
+  margin-top: 10px;
+}
+.standfirst {
+  font-size: var(--step-2); font-style: italic; line-height: 1.3; color: var(--ink-2);
+  margin-top: 18px; max-width: 32ch;
+}
+.byline { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.byline strong { color: var(--ink); font-weight: 650; }
+.leader-body { display: grid; gap: 16px; margin-top: 22px; max-width: 64ch; }
+.leader-body p:first-child::first-letter {
+  float: left; font-size: 4.3em; line-height: 0.84; font-weight: 600;
+  padding: 6px 8px 0 0; color: var(--red);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  font-family: var(--sans); font-stretch: 92%; font-weight: 650; font-size: 0.9rem;
+  text-decoration: none; padding: 10px 16px; border: 1px solid var(--ink);
+  color: var(--ink); background: transparent; border-radius: 2px;
+}
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--red); border-color: var(--red); color: var(--on-red); }
+
+.cover { margin: 0; display: grid; gap: 10px; }
+.cover-frame { position: relative; border: 1px solid var(--rule); background: var(--band); }
+.cover canvas {
+  display: block; width: 100%; aspect-ratio: 4 / 3; height: auto;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.cover-north, .cover-scale {
+  position: absolute; font-family: var(--sans); font-weight: 700; font-size: 0.7rem;
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+.cover-north { top: 10px; right: 12px; text-align: center; line-height: 1; }
+.cover-north::before { content: "▲"; display: block; font-size: 0.85rem; }
+.cover-scale { left: 12px; bottom: 10px; }
+.cover-scale i { display: block; height: 5px; width: var(--w, 40%); border: 1px solid #fff; border-top: 0; margin-top: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend b { width: 12px; height: 12px; display: inline-block; }
+.cover figcaption { color: var(--muted); }
+.formula {
+  border-top: 3px solid var(--ink); padding-top: 12px; margin-top: 8px;
+  display: grid; gap: 6px;
+}
+.formula code {
+  font-family: var(--serif); font-style: italic; font-size: var(--step-1); color: var(--ink);
+}
+.formula p { font-size: 0.95rem; color: var(--ink-2); line-height: 1.45; }
+
+/* ---------- in this issue ---------- */
+.issue { background: var(--band); }
+.issue .wrap { padding-block: 22px; display: grid; grid-template-columns: auto 1fr; gap: 16px 32px; align-items: start; }
+.issue ol {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 22px;
+}
+.issue li a { display: grid; gap: 4px; text-decoration: none; }
+.issue li a strong { font-weight: 600; font-size: 1rem; line-height: 1.25; }
+.issue li a:hover strong { color: var(--red); }
+
+/* ---------- briefing (projects) ---------- */
+.stories {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.story {
+  display: grid; align-content: start; gap: 8px;
+  padding: 18px 20px 22px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.story.lead, .story:nth-child(4) { border-left: 0; padding-left: 0; }
+.story:nth-child(3), .story:nth-child(7) { padding-right: 0; }
+.story.lead { grid-column: span 2; padding-right: 28px; }
+.story h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
+.story.lead h3 { font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.01em; }
+.story p { color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
+.story.lead p { font-size: var(--step-0); }
+.story .meta { margin-top: 4px; }
+.award-tag {
+  justify-self: start;
+  font-family: var(--sans); font-stretch: 90%; font-weight: 700; font-size: 0.72rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--red); color: var(--on-red); padding: 3px 7px;
+}
+
+/* ---------- papers ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip {
+  font-family: var(--sans); font-stretch: 92%; font-weight: 600; font-size: 0.85rem;
+  background: transparent; color: var(--ink-2);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 6px 13px; cursor: pointer;
+}
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip .n { font-variant-numeric: tabular-nums; opacity: 0.7; margin-left: 4px; }
+
+.papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.paper {
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 6.5rem; gap: 6px 24px;
+  padding-block: 18px; border-bottom: 1px solid var(--rule);
+}
+.paper[hidden] { display: none; }
+.paper .yr {
+  font-family: var(--sans); font-stretch: 90%; font-weight: 700; font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.paper .body { display: grid; gap: 5px; max-width: 72ch; }
+.paper .title { font-size: var(--step-1); font-weight: 550; line-height: 1.28; }
+.paper .authors { font-family: var(--sans); font-stretch: 92%; font-size: 0.88rem; color: var(--ink-2); }
+.paper .authors b { color: var(--ink); font-weight: 700; }
+.paper .venue { font-style: italic; color: var(--muted); font-size: 0.98rem; }
+.paper .cites {
+  text-align: right; font-family: var(--sans); font-stretch: 90%;
+  font-variant-numeric: tabular-nums;
+}
+.paper .cites strong { display: block; font-size: var(--step-2); line-height: 1; font-weight: 700; }
+.paper .cites span { font-size: 0.75rem; color: var(--muted); }
+.papers-foot { margin-top: 14px; }
+
+/* ---------- graphic detail ---------- */
+.graphic { background: var(--band); }
+.chart-card { max-width: 860px; display: grid; gap: 4px; }
+.chart-card .tag { width: 22px; height: 22px; background: var(--red); margin-bottom: 10px; }
+.chart-card h3 { font-family: var(--sans); font-stretch: 92%; font-weight: 750; font-size: var(--step-1); line-height: 1.2; }
+.chart-card .sub { font-family: var(--sans); font-stretch: 92%; color: var(--ink-2); font-size: 0.95rem; }
+.chart { margin-top: 22px; display: grid; gap: 0; }
+.chart-axis, .bar-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 16px; align-items: center; }
+.chart-axis .ticks { position: relative; height: 18px; font-family: var(--sans); font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart-axis .ticks span { position: absolute; transform: translateX(-50%); bottom: 2px; }
+.chart-axis .ticks span:first-child { transform: none; }
+.bar-row { padding-block: 7px; border-top: 1px solid var(--rule); }
+.bar-row .name { font-family: var(--sans); font-stretch: 92%; font-size: 0.88rem; line-height: 1.25; color: var(--ink); }
+.bar-row .name em { font-style: normal; color: var(--muted); }
+.track {
+  position: relative; height: 22px;
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: calc(100% / 7 * 2) 100%;
+}
+.bar {
+  position: absolute; left: 0; top: 2px; bottom: 2px;
+  width: calc(var(--v) / 70 * 100%); min-width: 2px;
+  background: var(--chart);
+}
+.bar-row.top .bar { background: var(--red); }
+.bar-val {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  left: calc(var(--v) / 70 * 100% + 6px);
+  font-family: var(--sans); font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums;
+}
+.chart-source { margin-top: 16px; font-family: var(--sans); font-stretch: 92%; font-size: 0.8rem; color: var(--muted); max-width: 70ch; }
+
+/* ---------- columns: career, prizes, records ---------- */
+.cols { display: grid; gap: 40px; }
+.cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols + .cols { margin-top: 48px; }
+.col { display: grid; align-content: start; gap: 0; }
+.col > .label { padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.entry { display: grid; gap: 4px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.entry h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
+.entry .org { font-style: italic; color: var(--ink-2); }
+.entry p { font-size: 0.96rem; color: var(--ink-2); }
+.entry ul { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 0.96rem; color: var(--ink-2); }
+.entry .num { font-family: var(--sans); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: 0.02em; }
+
+.prize { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); gap: 3px 14px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.prize .place { grid-row: span 3; font-size: 2.6rem; font-weight: 600; line-height: 0.9; color: var(--red); font-variant-numeric: lining-nums; }
+.prize .place sup { font-size: 0.4em; vertical-align: top; position: relative; top: 0.3em; }
+.prize .place.sm { font-family: var(--sans); font-stretch: 85%; font-weight: 800; font-size: 1.15rem; line-height: 1.1; padding-top: 4px; }
+.prize h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
+.prize .org { font-style: italic; color: var(--ink-2); font-size: 0.96rem; }
+.prize p { font-size: 0.96rem; color: var(--ink-2); }
+
+.tools { display: grid; gap: 14px; padding-top: 16px; margin: 0; }
+.tools dt { margin-bottom: 4px; }
+.tools dd { margin: 0; font-size: 0.98rem; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- letters ---------- */
+.letters-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+.letter {
+  font-size: var(--step-1); line-height: 1.5; font-style: italic; color: var(--ink-2); max-width: 40ch;
+}
+.letter .sir { font-style: normal; font-weight: 600; color: var(--ink); }
+.contacts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.contacts a, .contacts .row {
+  display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
+  padding-block: 16px; border-bottom: 1px solid var(--rule); text-decoration: none;
+}
+.contacts .val { font-size: var(--step-1); font-weight: 500; overflow-wrap: anywhere; }
+.contacts .arr { font-family: var(--sans); color: var(--muted); }
+.contacts a:hover .val, .contacts a:hover .arr { color: var(--red); }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--ink); }
+footer .wrap { padding-block: 22px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .leader-grid, .letters-grid { grid-template-columns: 1fr; }
+  .issue .wrap { grid-template-columns: 1fr; }
+  .issue ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story { padding: 18px 16px 20px; border-left: 1px solid var(--rule); }
+  .story.lead { grid-column: span 2; border-left: 0; padding-inline: 0; }
+  .story:nth-child(2n) { border-left: 0; padding-left: 0; }
+  .story:nth-child(2n+1) { padding-right: 0; }
+  .cols.three { grid-template-columns: 1fr 1fr; }
+  .cols.three .col:last-child { grid-column: span 2; }
+}
+@media (max-width: 720px) {
+  .cols.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .section { padding-block: 40px; }
+  .issue ol { grid-template-columns: 1fr 1fr; }
+  .stories { grid-template-columns: 1fr; }
+  .story, .story.lead, .story:nth-child(2n) { grid-column: auto; border-left: 0; padding-inline: 0; }
+  .story.lead h3 { font-size: var(--step-2); }
+  .paper { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .paper .cites { grid-column: 2; text-align: left; display: flex; gap: 6px; align-items: baseline; }
+  .paper .cites strong { display: inline; font-size: 1.05rem; }
+  .chart-axis, .bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .chart-axis .name { display: none; }
+  .cols.three { grid-template-columns: 1fr; }
+  .cols.three .col:last-child { grid-column: auto; }
+  .contacts a, .contacts .row { grid-template-columns: 1fr auto; }
+  .contacts .label { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span class="meta">Portfolio edition · Jakarta · November 2026</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme">Dark</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="nameplate" href="#leader">Natasya Afira<small>Data science · Official statistics</small></a>
+    <p class="masthead-tag">Civil servant, data scientist and machine-learning researcher at BPS–Statistics Indonesia.</p>
+  </div>
+</header>
+
+<nav class="sections" aria-label="Sections">
+  <div class="wrap">
+    <a href="#leader">Leader</a>
+    <a href="#work">Briefing</a>
+    <a href="#papers">Science &amp; technology</a>
+    <a href="#graphic">Graphic detail</a>
+    <a href="#career">Career</a>
+    <a href="#prizes">Prizes</a>
+    <a href="#letters">Letters</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- LEADER -->
+<section class="leader" id="leader">
+  <div class="wrap leader-grid">
+    <article>
+      <div class="fly">Leader <span>|</span> Data science for public policy</div>
+      <h1>Measuring Indonesia, from household to orbit</h1>
+      <p class="standfirst">A data scientist at the national statistics agency models household welfare for 514 regencies and cities, and reads the rest from satellite imagery.</p>
+      <div class="byline meta"><strong>Natasya Afira</strong> · Data Scientist, Directorate of Statistical Methodology and Data Science, BPS–Statistics Indonesia · Jakarta</div>
+      <div class="leader-body">
+        <p>Indonesia targets its social assistance with a single list. The National Socioeconomic Single Data, known as DTSEN, ranks households by welfare so that help reaches the people who need it. Natasya Afira builds the machine-learning models that place each household in its welfare decile, across all 514 regencies and cities. She also works on the harder question underneath: how reliable a model-based estimate is when two households look almost the same on paper.</p>
+        <p>Her research looks at the country from above. Her undergraduate thesis at Politeknik Statistika STIS used deep learning on Sentinel-2 imagery to map burnt land and became a Scopus Q1 paper in Ecological Informatics. Since then she has used satellite data to estimate carbon stock, plan irrigation and guide fisheries development. With ClimateSmart Indonesia she forecasts climate-sensitive disease using hybrid LSTM and attention models.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#papers">Read the papers</a>
+        <a class="btn" href="https://www.linkedin.com/in/natasyaafira/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=rW88PwgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      </div>
+    </article>
+
+    <figure class="cover">
+      <div class="cover-frame">
+        <canvas id="burnMap" width="120" height="90" aria-label="Simulated burn severity map"></canvas>
+        <div class="cover-north">N</div>
+        <div class="cover-scale" style="--w: 41.7%">500 m<i></i></div>
+      </div>
+      <div class="legend meta" aria-label="Burn severity classes">
+        <span><b style="background:#1a9641"></b>Regrowth</span>
+        <span><b style="background:#a6d96a"></b>Unburned</span>
+        <span><b style="background:#fee08b"></b>Low</span>
+        <span><b style="background:#f46d43"></b>Moderate</span>
+        <span><b style="background:#a50f15"></b>High</span>
+      </div>
+      <figcaption class="meta">Simulated burn-severity map on a 10-metre Sentinel-2 grid, drawn in your browser. An illustration of the method from her thesis, not real imagery.</figcaption>
+      <div class="formula">
+        <span class="label">The index behind the map</span>
+        <code>NBR = (B8 − B12) / (B8 + B12)</code>
+        <p>Sentinel-2 band 8 is near-infrared (842 nm) and band 12 is short-wave infrared (2,190 nm). Healthy vegetation reflects strongly in B8. Burnt ground loses that and reflects more in B12, so the ratio falls. Comparing NBR before and after a fire (dNBR) grades its severity.</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- IN THIS ISSUE -->
+<div class="issue" aria-label="In this issue">
+  <div class="wrap">
+    <span class="label">In this issue</span>
+    <ol>
+      <li><a href="#work"><span class="fly">Briefing</span><strong>Seven projects, from welfare deciles to fishing grounds</strong></a></li>
+      <li><a href="#papers"><span class="fly">Science &amp; technology</span><strong>Ten papers, from Kraków to Seoul</strong></a></li>
+      <li><a href="#graphic"><span class="fly">Graphic detail</span><strong>The thesis that keeps getting cited</strong></a></li>
+      <li><a href="#career"><span class="fly">Career</span><strong>BPS, STIS and a seminar in Beijing</strong></a></li>
+      <li><a href="#prizes"><span class="fly">Prizes</span><strong>Eight prizes in two years</strong></a></li>
+      <li><a href="#letters"><span class="fly">Letters</span><strong>How to get in touch</strong></a></li>
+    </ol>
+  </div>
+</div>
+
+<!-- BRIEFING / PROJECTS -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker">Briefing</div>
+      <h2>Models that end up in policy</h2>
+      <p>Each project starts with a public question and ends with a number someone can act on.</p>
+    </div>
+
+    <div class="stories">
+      <article class="story lead">
+        <div class="fly">Official statistics <span>|</span> DTSEN</div>
+        <h3>Sorting a nation’s households into deciles</h3>
+        <p>Indonesia’s National Socioeconomic Single Data decides who receives social assistance. Natasya builds the machine-learning models that classify household welfare into deciles across 514 regencies and cities, using socioeconomic indicators to tell apart households that look alike on paper. Alongside the models she works on methodology: how to classify households fairly, and how far a model-based estimate can be trusted.</p>
+        <div class="meta">Python · R · SQL · BPS–Statistics Indonesia · 2022 – present</div>
+      </article>
+
+      <article class="story">
+        <div class="fly">Climate and health <span>|</span> ClimateSmart Indonesia</div>
+        <h3>An early warning for climate-sensitive disease</h3>
+        <p>With KORIKA, MBZUAI, IMACS, the Ministry of Health and BMKG. Hybrid LSTM and attention models combine weather and satellite indicators to predict outbreaks, feeding early warnings and national dashboards.</p>
+        <div class="meta">2024 – 2025 · two IEEE papers</div>
+      </article>
+
+      <article class="story">
+        <span class="award-tag">1st place</span>
+        <div class="fly">Carbon markets <span>|</span> TrackAML Hackathon 2.0</div>
+        <h3>Carbon Sensing</h3>
+        <p>Remote sensing, machine learning and generative AI to make carbon markets more transparent and harder to defraud. Run by INTRAC (PPATK).</p>
+        <div class="meta">International hackathon · 2025</div>
+      </article>
+
+      <article class="story">
+        <span class="award-tag">2nd place</span>
+        <div class="fly">Energy <span>|</span> PYC Energy Conference</div>
+        <h3>What a tonne of carbon is worth, region by region</h3>
+        <p>Satellite-based carbon-stock estimation, generative-AI reporting and a policy dashboard. Published in the Indonesian Journal of Energy.</p>
+        <div class="meta">Software copyright EC002025170140</div>
+      </article>
+
+      <article class="story">
+        <div class="fly">Wildfire <span>|</span> Rokan Hilir, Riau</div>
+        <h3>Counting the ash</h3>
+        <p>Her undergraduate thesis: deep learning on Sentinel-2 imagery to detect and map burnt land, later extended to grade burn severity.</p>
+        <div class="meta">Ecological Informatics · Scopus Q1 · EC00202415888</div>
+      </article>
+
+      <article class="story">
+        <span class="award-tag">1st place</span>
+        <div class="fly">Fisheries <span>|</span> AKSINOMI SULAMPUA</div>
+        <h3>Where the fishing economy should grow</h3>
+        <p>Remote sensing combined with multicriteria decision analysis to guide fisheries development, for Bank Indonesia’s South Sulawesi office.</p>
+        <div class="meta">Paper competition · 2024</div>
+      </article>
+
+      <article class="story">
+        <span class="award-tag">2nd place</span>
+        <div class="fly">Trade <span>|</span> GovAI Hackathon</div>
+        <h3>Diplomat-AI</h3>
+        <p>A generative-AI system that gathers export market intelligence to help small businesses reach foreign markets. Run by the Ministry of Finance with Microsoft and Telkom.</p>
+        <div class="meta">Hackathon · 2024</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PAPERS -->
+<section class="section" id="papers">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker">Science &amp; technology</div>
+      <h2>Ten papers, one habit: look down, then count</h2>
+      <p>Journal articles and conference papers, newest first.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter papers by topic">
+      <button class="chip" type="button" id="f-all" data-filter="all" aria-pressed="true">All<span class="n">10</span></button>
+      <button class="chip" type="button" id="f-rs" data-filter="rs" aria-pressed="false">Remote sensing<span class="n">4</span></button>
+      <button class="chip" type="button" id="f-fw" data-filter="fw" aria-pressed="false">Food &amp; water<span class="n">2</span></button>
+      <button class="chip" type="button" id="f-ch" data-filter="ch" aria-pressed="false">Climate &amp; health<span class="n">2</span></button>
+      <button class="chip" type="button" id="f-st" data-filter="st" aria-pressed="false">Statistics &amp; optimisation<span class="n">2</span></button>
+    </div>
+
+    <ol class="papers" id="paperList">
+      <li class="paper" data-topic="rs">
+        <div class="yr">2026</div>
+        <div class="body">
+          <div class="title">AI-Driven Carbon Pricing Optimization: A Geospatial Analysis Framework for Indonesia’s Energy Transition</div>
+          <div class="authors">A. W. Wijayanto, S. R. Putri, Y. C. Putra, <b>N. Afira</b>, F. F. Anggita, J. H. Aziz</div>
+          <div class="venue">Indonesian Journal of Energy, 9(1), 17–37 · <a href="https://doi.org/10.33116/ije.v9i1.289" target="_blank" rel="noopener">doi:10.33116/ije.v9i1.289</a></div>
+        </div>
+        <div class="cites"><strong>1</strong><span>citation</span></div>
+      </li>
+      <li class="paper" data-topic="fw">
+        <div class="yr">2026</div>
+        <div class="body">
+          <div class="title">Innovative Data Integration for Resilient Irrigation Planning and Food Security: A Remote Sensing and AI-Based Approach</div>
+          <div class="authors">S. R. Putri, <b>N. Afira</b>, Y. C. Putra, et al.</div>
+          <div class="venue">10th International Conference on Agricultural Statistics (ICAS-X), International Statistical Institute · Kraków, Poland</div>
+        </div>
+        <div class="cites"><strong>–</strong><span>new</span></div>
+      </li>
+      <li class="paper" data-topic="fw">
+        <div class="yr">2025</div>
+        <div class="body">
+          <div class="title">Irrigation for the Water-Food Security Nexus: Smart Solutions for a Resilient Agriculture</div>
+          <div class="venue">Korean International Water Week (KIWW) 2025 · Seoul, South Korea</div>
+        </div>
+        <div class="cites"><strong>–</strong><span>new</span></div>
+      </li>
+      <li class="paper" data-topic="ch">
+        <div class="yr">2025</div>
+        <div class="body">
+          <div class="title">Integrated Climate-Malaria Prediction Modeling for Disease Surveillance</div>
+          <div class="authors"><b>N. Afira</b>, Y. C. Putra, F. F. Anggita, L. H. Suadaa, H. Riza, K. Sarkar, et al.</div>
+          <div class="venue">8th International Conference on Information and Communications Technology (ICOIACT)<span class="badge">IEEE · Scopus</span></div>
+        </div>
+        <div class="cites"><strong>–</strong><span>new</span></div>
+      </li>
+      <li class="paper" data-topic="ch">
+        <div class="yr">2025</div>
+        <div class="body">
+          <div class="title">ClimateSmart Indonesia: An Integrated AI-Driven Platform for Climate-Health Surveillance and Early Warning Systems</div>
+          <div class="authors">F. F. Anggita, Y. C. Putra, <b>N. Afira</b>, L. H. Suadaa, D. A. Sungkono, H. Riza, et al.</div>
+          <div class="venue">3rd International Conference on Computer System, Information Technology, and Electrical Engineering (COSITE)<span class="badge">IEEE · Scopus</span></div>
+        </div>
+        <div class="cites"><strong>–</strong><span>new</span></div>
+      </li>
+      <li class="paper" data-topic="rs">
+        <div class="yr">2024</div>
+        <div class="body">
+          <div class="title">Developing Threshold Classification Model of Burned Area Severity using Sentinel-2 Medium Resolution Satellite Images</div>
+          <div class="authors"><b>N. Afira</b>, A. R. Widya, A. W. Wijayanto, N. Wilantika</div>
+          <div class="venue">7th International Conference on Informatics and Computational Sciences (ICICoS)<span class="badge">IEEE · Scopus</span></div>
+        </div>
+        <div class="cites"><strong>1</strong><span>citation</span></div>
+      </li>
+      <li class="paper" data-topic="rs">
+        <div class="yr">2022</div>
+        <div class="body">
+          <div class="title">Mono-temporal and multi-temporal approaches for burnt area detection using Sentinel-2 satellite imagery (a case study of Rokan Hilir Regency, Indonesia)</div>
+          <div class="authors"><b>N. Afira</b>, A. W. Wijayanto</div>
+          <div class="venue">Ecological Informatics, 69, 101677 · Elsevier · undergraduate thesis<span class="badge">Scopus Q1</span></div>
+        </div>
+        <div class="cites"><strong>62</strong><span>citations</span></div>
+      </li>
+      <li class="paper" data-topic="rs">
+        <div class="yr">2022</div>
+        <div class="body">
+          <div class="title">Machine learning approaches using satellite data for oil palm area detection in Pekanbaru City, Riau</div>
+          <div class="authors">A. W. Wijayanto, <b>N. Afira</b>, W. Nurkarim</div>
+          <div class="venue">IEEE International Conference on Cybernetics and Computational Intelligence (CyberneticsCom)<span class="badge">IEEE · Scopus</span></div>
+        </div>
+        <div class="cites"><strong>27</strong><span>citations</span></div>
+      </li>
+      <li class="paper" data-topic="st">
+        <div class="yr">2021</div>
+        <div class="body">
+          <div class="title">Cluster analysis with partitioning and hierarchical methods on provincial poverty information data in Indonesia (2019)</div>
+          <div class="authors"><b>N. Afira</b>, A. W. Wijayanto</div>
+          <div class="venue">Komputika: Jurnal Sistem Komputer, 10(2), 101–109 · published in Indonesian</div>
+        </div>
+        <div class="cites"><strong>43</strong><span>citations</span></div>
+      </li>
+      <li class="paper" data-topic="st">
+        <div class="yr">2021</div>
+        <div class="body">
+          <div class="title">Optimization of waste transportation routes using multi-objective non-dominated sorting genetic algorithm II (MNSGA-II) in the eastern and southern regions of Bandung City, Indonesia</div>
+          <div class="authors"><b>N. Afira</b>, A. W. Wijayanto</div>
+          <div class="venue">Proceedings of the International Conference on Data Science and Official Statistics (ICDSOS)</div>
+        </div>
+        <div class="cites"><strong>4</strong><span>citations</span></div>
+      </li>
+    </ol>
+    <p class="papers-foot meta">Citation counts from Google Scholar, November 2026.</p>
+  </div>
+</section>
+
+<!-- GRAPHIC DETAIL -->
+<section class="section graphic" id="graphic">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker">Graphic detail</div>
+      <h2>The undergraduate thesis carries the citations</h2>
+    </div>
+    <div class="chart-card">
+      <div class="tag" aria-hidden="true"></div>
+      <h3>Which paper gets read</h3>
+      <p class="sub">Google Scholar citations per paper, papers with at least one citation</p>
+      <div class="chart" role="img" aria-label="Bar chart of citations: burnt area detection 62, poverty clustering 43, oil palm detection 27, waste route optimisation 4, burn severity thresholds 1, carbon pricing framework 1.">
+        <div class="chart-axis">
+          <div class="name"></div>
+          <div class="ticks"><span style="left:0">0</span><span style="left:28.571%">20</span><span style="left:57.143%">40</span><span style="left:85.714%">60</span></div>
+        </div>
+        <div class="bar-row top"><div class="name">Burnt area detection (thesis) <em>2022</em></div><div class="track"><div class="bar" style="--v:62"></div><span class="bar-val" style="--v:62">62</span></div></div>
+        <div class="bar-row"><div class="name">Provincial poverty clustering <em>2021</em></div><div class="track"><div class="bar" style="--v:43"></div><span class="bar-val" style="--v:43">43</span></div></div>
+        <div class="bar-row"><div class="name">Oil palm detection, Pekanbaru <em>2022</em></div><div class="track"><div class="bar" style="--v:27"></div><span class="bar-val" style="--v:27">27</span></div></div>
+        <div class="bar-row"><div class="name">Waste route optimisation <em>2021</em></div><div class="track"><div class="bar" style="--v:4"></div><span class="bar-val" style="--v:4">4</span></div></div>
+        <div class="bar-row"><div class="name">Burn severity thresholds <em>2024</em></div><div class="track"><div class="bar" style="--v:1"></div><span class="bar-val" style="--v:1">1</span></div></div>
+        <div class="bar-row"><div class="name">Carbon pricing framework <em>2026</em></div><div class="track"><div class="bar" style="--v:1"></div><span class="bar-val" style="--v:1">1</span></div></div>
+      </div>
+      <p class="chart-source">Source: Google Scholar, November 2026. A second Scholar listing of the poverty-clustering paper, with 14 citations, is not added here. Papers from 2025 onwards had no count yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section class="section" id="career">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker">Career</div>
+      <h2>Statistics by training, data science by trade</h2>
+    </div>
+    <div class="cols three">
+      <div class="col">
+        <span class="label">Experience</span>
+        <div class="entry">
+          <div class="meta">2022 – present · Jakarta</div>
+          <h3>Data Scientist</h3>
+          <div class="org">BPS–Statistics Indonesia, Subdirectorate of Data Science, Directorate of Statistical Methodology and Data Science</div>
+          <ul>
+            <li>Machine-learning models for household welfare deciles in DTSEN, across 514 regencies and cities.</li>
+            <li>Methodology for socioeconomic measurement and the reliability of model-based estimates.</li>
+            <li>Data processing workflows and analytical pipelines for official statistics in Python, R and SQL.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="meta">2020 – 2021 · Jakarta</div>
+          <h3>Data Science Consultant</h3>
+          <div class="org">Descent Consult</div>
+          <p>Data mining and machine learning for business optimisation and academic research.</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <span class="label">Education &amp; training</span>
+        <div class="entry">
+          <div class="meta">2018 – 2022 · Jakarta</div>
+          <h3>Politeknik Statistika STIS</h3>
+          <div class="org">Bachelor of Applied Statistics, Computational Statistics · GPA 3.67 / 4.00</div>
+          <p>Thesis: detection and mapping of burned areas using deep learning on Sentinel-2 imagery, published in Ecological Informatics.</p>
+        </div>
+        <div class="entry">
+          <div class="meta">2026 · Beijing, China</div>
+          <h3>Advanced Seminar on E-Commerce for ASEAN Countries</h3>
+          <div class="org">Ministry of Commerce of the People’s Republic of China (MOFCOM)</div>
+          <p>Lectures, policy discussions and field visits on cross-border e-commerce, the digital economy, trade facilitation, logistics and China–ASEAN cooperation.</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <span class="label">Leadership</span>
+        <div class="entry">
+          <div class="meta">2024 · Online</div>
+          <h3>Top 300 Young Water Sustainability Leaders Bootcamp</h3>
+          <div class="org">World Water Council, 10th World Water Forum</div>
+        </div>
+        <div class="entry">
+          <div class="meta">2022 · Politeknik Statistika STIS</div>
+          <h3>Head of Training and Instructor Division</h3>
+          <div class="org">Data Science Enthusiast (DESCENT)</div>
+        </div>
+        <div class="entry">
+          <div class="meta">2021 · Politeknik Statistika STIS</div>
+          <h3>Head of Research and Organization Division</h3>
+          <div class="org">FORKAS STIS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZES -->
+<section class="section" id="prizes">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker">Prizes</div>
+      <h2>Eight prizes in two years, most of them from satellites</h2>
+    </div>
+    <div class="cols two">
+      <div class="col">
+        <span class="label">Paper competitions</span>
+        <div class="prize">
+          <div class="place">2<sup>nd</sup></div>
+          <h3>KARISMA OJK Paper Awards <span class="meta">2025</span></h3>
+          <div class="org">Financial Services Authority of Indonesia (OJK)</div>
+          <p>From Space to Policy: remote sensing and generative AI for village-level insight into green finance and carbon-market integration.</p>
+        </div>
+        <div class="prize">
+          <div class="place">2<sup>nd</sup></div>
+          <h3>PYC Call for Paper, International Energy Conference <span class="meta">2025</span></h3>
+          <div class="org">Purnomo Yusgiantoro Center</div>
+          <p>AI-Driven Carbon Pricing Optimization: a geospatial analysis framework for Indonesia’s energy transition.</p>
+        </div>
+        <div class="prize">
+          <div class="place">1<sup>st</sup></div>
+          <h3>AKSINOMI SULAMPUA Paper Competition <span class="meta">2024</span></h3>
+          <div class="org">Bank Indonesia, South Sulawesi Regional Office</div>
+          <p>Optimising fisheries development using remote sensing and multicriteria decision analysis.</p>
+        </div>
+        <div class="prize">
+          <div class="place">2<sup>nd</sup></div>
+          <h3>PUSAKA JATENG Paper Competition <span class="meta">2024</span></h3>
+          <div class="org">Bank Indonesia, Central Java Regional Office</div>
+          <p>Village-level optimisation for national food security using granular remote sensing and AI models.</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <span class="label">Hackathons</span>
+        <div class="prize">
+          <div class="place">1<sup>st</sup></div>
+          <h3>TrackAML Hackathon 2.0 International <span class="meta">2025</span></h3>
+          <div class="org">Indonesian Financial Transaction Reports and Analysis Center (INTRAC)</div>
+          <p>Carbon Sensing: remote sensing, machine learning and generative AI for transparent, fraud-resistant carbon markets.</p>
+        </div>
+        <div class="prize">
+          <div class="place">2<sup>nd</sup></div>
+          <h3>GovAI Hackathon <span class="meta">2024</span></h3>
+          <div class="org">Ministry of Finance, with Microsoft and Telkom</div>
+          <p>Diplomat-AI: generative AI for export market intelligence and small-business access to foreign markets.</p>
+        </div>
+        <div class="prize">
+          <div class="place">2<sup>nd</sup></div>
+          <h3>AI Datathon, 4th AI Innovation Summit <span class="meta">2024</span></h3>
+          <div class="org">KORIKA and BMKG</div>
+          <p>A nationwide geovisualisation dashboard of climate-sensitive disease risk from meteorological and satellite indicators.</p>
+        </div>
+        <div class="prize">
+          <div class="place sm">Top 5</div>
+          <h3>Indonesia AI Day <span class="meta">2024</span></h3>
+          <div class="org">Indosat</div>
+          <p>Qompetitiv: trade data, market insight and a generative-AI chatbot to help small businesses go global.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols two">
+      <div class="col">
+        <span class="label">Registered software copyrights</span>
+        <div class="entry">
+          <div class="meta">2025 · <span class="num">EC002025170140</span></div>
+          <h3>AI-Driven Carbon Stock Estimation: Analysis Framework for Indonesia’s Energy Transition</h3>
+        </div>
+        <div class="entry">
+          <div class="meta">2024 · <span class="num">EC00202415888</span></div>
+          <h3>Machine Learning Model for Detection and Mapping Forest Fires with Satellite Imagery</h3>
+        </div>
+      </div>
+      <div class="col">
+        <span class="label">Toolkit</span>
+        <dl class="tools">
+          <div><dt class="fly">Programming</dt><dd>Python, R, SQL, JavaScript, PHP</dd></div>
+          <div><dt class="fly">Data &amp; geospatial</dt><dd>Google Earth Engine, QGIS, Tableau, Looker Studio, Excel</dd></div>
+          <div><dt class="fly">Methods</dt><dd>Statistical modelling, machine learning and deep learning (LSTM, attention), remote sensing, data mining, exploratory data analysis</dd></div>
+          <div><dt class="fly">Design</dt><dd>Figma, Adobe Illustrator, Adobe InDesign, CorelDRAW</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTERS -->
+<section class="section" id="letters">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker">Letters</div>
+      <h2>Write to Natasya</h2>
+    </div>
+    <div class="letters-grid">
+      <p class="letter"><span class="sir">Dear reader,</span> if you work on official statistics, remote sensing, or AI for climate, health and food security, I would like to hear from you. Research collaborations, competition teams and study opportunities are all welcome.</p>
+      <ul class="contacts">
+        <li><a href="mailto:natasya.afira@bps.go.id"><span class="label">Email</span><span class="val">natasya.afira@bps.go.id</span><span class="arr">→</span></a></li>
+        <li><a href="https://www.linkedin.com/in/natasyaafira/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="val">in/natasyaafira</span><span class="arr">→</span></a></li>
+        <li><a href="https://scholar.google.com/citations?user=rW88PwgAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="label">Google Scholar</span><span class="val">Natasya Afira</span><span class="arr">→</span></a></li>
+        <li><div class="row"><span class="label">Based in</span><span class="val">Jakarta, Indonesia</span><span class="arr"></span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap meta">
+    <span>© 2026 Natasya Afira · Jakarta, Indonesia</span>
+    <span>Set in Newsreader and Archivo</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ----- theme toggle ----- */
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label() { btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  try { var saved = localStorage.getItem('na-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('na-theme', next); } catch (e) {}
+    label();
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+
+  /* ----- paper filter ----- */
+  var chips = document.querySelectorAll('.chip');
+  var papers = document.querySelectorAll('#paperList .paper');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.dataset.filter;
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+      papers.forEach(function (p) { p.hidden = !(f === 'all' || p.dataset.topic === f); });
+    });
+  });
+
+  /* ----- section highlight in nav ----- */
+  var links = document.querySelectorAll('.sections a');
+  var ids = Array.prototype.map.call(links, function (a) { return a.getAttribute('href').slice(1); });
+  function onScroll() {
+    var current = ids[0];
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 120) current = id;
+    });
+    links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + current)); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ----- simulated dNBR map: 120 x 90 cells of 10 m ----- */
+  var cv = document.getElementById('burnMap');
+  var ctx = cv.getContext('2d');
+  var W = cv.width, H = cv.height;
+  function hash(x, y) {
+    var h = (x * 374761393 + y * 668265263) ^ 0x5bd1e995;
+    h = (h ^ (h >>> 13)) * 1274126177;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function noise(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    var u = smooth(xf), v = smooth(yf);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function fbm(x, y) {
+    var s = 0, amp = 0.5, f = 1;
+    for (var i = 0; i < 5; i++) { s += amp * noise(x * f, y * f); f *= 2; amp *= 0.5; }
+    return s;
+  }
+  var ramp = [
+    [0.08, [26, 150, 65]],   // regrowth
+    [0.30, [166, 217, 106]], // unburned
+    [0.48, [254, 224, 139]], // low
+    [0.66, [244, 109, 67]],  // moderate
+    [9.99, [165, 15, 21]]    // high
+  ];
+  var img = ctx.createImageData(W, H);
+  for (var y = 0; y < H; y++) {
+    for (var x = 0; x < W; x++) {
+      var dx = (x - 50) / 38, dy = (y - 48) / 26;
+      var warp = (fbm(x / 18 + 3.1, y / 18 + 7.7) - 0.5) * 1.1;
+      var r = Math.sqrt(dx * dx + dy * dy) + warp;
+      var burn = Math.max(0, 1 - r);
+      var sev = burn * 0.95 + (fbm(x / 9, y / 9) - 0.5) * 0.35 + (fbm(x / 40 + 9, y / 40) - 0.5) * 0.2;
+      var riverY = 70 - x * 0.42 + Math.sin(x / 9) * 4;
+      var inRiver = Math.abs(y - riverY) < 1.3 + noise(x / 4, 2) * 0.9;
+      var col;
+      if (inRiver) col = [36, 70, 110];
+      else {
+        for (var k = 0; k < ramp.length; k++) { if (sev < ramp[k][0]) { col = ramp[k][1]; break; } }
+      }
+      var shade = 0.9 + hash(x + 999, y + 333) * 0.12;
+      var i4 = (y * W + x) * 4;
+      img.data[i4] = Math.min(255, col[0] * shade);
+      img.data[i4 + 1] = Math.min(255, col[1] * shade);
+      img.data[i4 + 2] = Math.min(255, col[2] * shade);
+      img.data[i4 + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+})();
+</script>
+</body>
+</html>
